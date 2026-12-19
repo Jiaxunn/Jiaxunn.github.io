@@ -61,22 +61,16 @@
         background-repeat: repeat-y;
       }
 
-      /* Navigation: a floating "liquid glass" capsule.
-         Everything is drawn with CSS (no bitmap), so it stays sharp at any size. */
+      /* Navigation: a simple floating frosted pill */
       #desktop-nav,
       #hamburger-nav {
         position: fixed;
         z-index: 1000;
-        isolation: isolate;
-        background: rgba(255, 255, 255, 0.16);
-        backdrop-filter: blur(20px) saturate(190%) brightness(1.04);
-        -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.04);
-        box-shadow:
-          inset 0 1px 1px rgba(255, 255, 255, 0.85),      /* top specular edge */
-          inset 0 -1px 1px rgba(255, 255, 255, 0.35),     /* bottom edge catch-light */
-          inset 0 0 12px rgba(255, 255, 255, 0.22),       /* soft inner glow, gives the glass thickness */
-          0 10px 30px rgba(60, 50, 45, 0.16),
-          0 2px 6px rgba(60, 50, 45, 0.10);
+        background: rgba(250, 248, 246, 0.72);
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        border: 1px solid rgba(221, 216, 213, 0.9);
+        box-shadow: 0 4px 18px rgba(60, 50, 45, 0.08);
       }
 
       #desktop-nav {
@@ -89,60 +83,6 @@
         height: 54px;
         padding: 0 10px;
         border-radius: 999px;
-      }
-
-      /* Tint layer: the portrait wall's shadow-to-glow sweep, in colours sampled from the photo,
-         with a specular patch on top. Both drift slowly so the light appears to flow. */
-      #desktop-nav::before,
-      #hamburger-nav::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        border-radius: inherit;
-        pointer-events: none;
-        opacity: 0.62;
-        background-image:
-          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-          linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.35) 25%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0.35) 75%, rgba(255, 255, 255, 0) 100%),
-          linear-gradient(100deg, #a39a95 0%, #bbb3b0 18%, #c8c2c0 36%, #e6e3e1 56%, #f6f5f5 68%, #dcd8d6 82%, #b9b1ad 100%);
-        background-repeat: repeat, no-repeat, no-repeat;
-        background-size: 160px 160px, 55% 100%, 240% 100%;
-        background-position: 0 0, 5% 50%, 0% 50%;
-        animation: nav-light-flow 14s ease-in-out infinite alternate;
-      }
-
-      /* Rim: a hairline that is bright where light hits (top-left, bottom-right) and fades between */
-      #desktop-nav::after,
-      #hamburger-nav::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        border-radius: inherit;
-        padding: 1px;
-        pointer-events: none;
-        background: linear-gradient(135deg,
-          rgba(255, 255, 255, 0.95) 0%,
-          rgba(255, 255, 255, 0.25) 30%,
-          rgba(255, 255, 255, 0.10) 60%,
-          rgba(255, 255, 255, 0.75) 100%);
-        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-      }
-
-      @keyframes nav-light-flow {
-        from { background-position: 0 0, 5% 50%, 0% 50%; }
-        to   { background-position: 0 0, 95% 50%, 100% 50%; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        #desktop-nav::before,
-        #hamburger-nav::before {
-          animation: none;
-          background-position: 0 0, 62% 50%, 55% 50%;
-        }
       }
 
       .nav-links {
@@ -163,8 +103,7 @@
       }
 
       .nav-links a:hover {
-        background-color: rgba(255, 255, 255, 0.55);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 5px rgba(60, 50, 45, 0.12);
+        background-color: rgba(1, 33, 105, 0.07);
         color: var(--color-accent);
       }
 
@@ -635,17 +574,19 @@
         display: flex;
         align-items: center;
         gap: 3rem;
-        /* Soft paper: warm off-white, slightly see-through so the page's light tints it; hairline border */
-        background-color: rgba(244, 242, 240, 0.78);
-        border: 1px solid #ddd8d5;
+        /* Same frosted surface as the top bar */
+        background-color: rgba(250, 248, 246, 0.72);
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        border: 1px solid rgba(221, 216, 213, 0.9);
         border-radius: 20px;
-        box-shadow: 0 1px 2px rgba(60, 50, 45, 0.04), 0 8px 28px rgba(60, 50, 45, 0.07);
+        box-shadow: 0 4px 18px rgba(60, 50, 45, 0.08);
         transition: transform 0.35s ease, box-shadow 0.35s ease;
       }
 
       .research-section:hover {
         transform: translateY(-4px);
-        box-shadow: var(--shadow-card-hover);
+        box-shadow: 0 10px 30px rgba(60, 50, 45, 0.14);
       }
 
       .research-section:nth-child(even) {
