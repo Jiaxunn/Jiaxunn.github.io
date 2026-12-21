@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>End-to-end automated robot design | Jiaxun Liu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav id="desktop-nav">
+      <div>
+        <ul class="nav-links">
+          <li><a href="index.html#profile">About</a></li>
+          <li><a href="index.html#research-header">Research</a></li>
+          <li><a href="robot.html">Robots</a></li>
+          <li><a href="photograph.html">Photography</a></li>
+        </ul>
+      </div>
+    </nav>
+    
+    <nav id="hamburger-nav">
+      <div class="hamburger-menu">
+        <div class="hamburger-icon" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul class="menu-links">
+          <li><a href="index.html#profile" onclick="toggleMenu()">About</a></li>
+          <li><a href="index.html#research-header" onclick="toggleMenu()">Research</a></li>
+          <li><a href="robot.html" onclick="toggleMenu()">Robots</a></li>
+          <li><a href="photograph.html" onclick="toggleMenu()">Photography</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="focus-page-header">
+      <a class="focus-back" href="index.html">&larr; Jiaxun Liu</a>
+      <p class="focus-eyebrow">Research direction</p>
+      <h1 class="focus-page-title">End-to-end automated robot design</h1>
+      <p class="focus-page-desc">From an idea to a working robot with the whole pipeline automated: generating the body, learning the controller, and producing a design that can be built, starting from something as simple as a text description. This end-to-end design automation enables design exploration at scale.</p>
+    </section>
+
+    <section class="research-section reveal">
+      <div class="r_section__pic-container">
+        <a href="https://www.youtube.com/watch?v=Cwq7G6OUeGg&feature=youtu.be" target="_blank" rel="noopener" class="video-canvas" aria-label="Watch the Text2Robot video">
+          <video autoplay loop muted>
+            <source src="./assets/Text2Robot.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <span class="play-badge" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="r_section__text">
+        <p class="r_section__text__p4">Text2Robot: Evolutionary Robot Design from Text Descriptions</p>
+        <p class="r_section__text__p5">Ryan P. Ringel*, Zachary S. Charlick*, <strong>Jiaxun Liu</strong>*, Boxi Xia, Boyuan Chen <span class="conference">ICRA2025</span></p>
+        <p>
+          <a href="https://generalroboticslab.com/Text2Robot" class="r_section__text__link">Website</a> /
+          <a href="https://arxiv.org/abs/2406.19963" class="r_section__text__link">Paper</a> /
+          <a href="https://www.youtube.com/watch?v=Cwq7G6OUeGg&feature=youtu.be" class="r_section__text__link">Video</a> /
+          <a href="https://github.com/generalroboticslab/Text2Robot" class="r_section__text__link">Code</a>
+        </p>
+        <p>
+          <a href="https://sites.google.com/view/vcc-2024/2024-winner" class="r_section__text__link"><span class="press-release">Innovation Award (ALIFE-VCC2024) </span></a>
+        </p>
+      </div>
+    </section>
+
+    <div class="focus-others">
+      <span>Other directions:</span>
+      <a href="design-principle-discovery.html">Design principle discovery</a> <a href="feel-and-express.html">Beyond task execution: toward robots that feel and express</a>
+      <a href="index.html#research-header">All research</a>
+    </div>
+
+    <script>
+      function toggleMenu() {
+        document.querySelector('.hamburger-icon').classList.toggle('open');
+        document.querySelector('.menu-links').classList.toggle('open');
+      }
+
+      // Close menu when clicking outside
+      document.addEventListener('click', function (event) {
+        const hamburgerMenu = document.querySelector('.hamburger-menu');
+        const menuLinks = document.querySelector('.menu-links');
+        if (!hamburgerMenu.contains(event.target) && menuLinks.classList.contains('open')) {
+          document.querySelector('.hamburger-icon').classList.remove('open');
+          menuLinks.classList.remove('open');
+        }
+      });
+
+      // Scroll-reveal: fade + slide elements into view as they enter the viewport
+      (function () {
+        const revealEls = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          revealEls.forEach(el => el.classList.add('in-view'));
+          return;
+        }
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
+        revealEls.forEach(el => observer.observe(el));
+      })();
+    </script>
+  </body>
+</html>

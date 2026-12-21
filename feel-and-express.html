@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beyond task execution: toward robots that feel and express | Jiaxun Liu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav id="desktop-nav">
+      <div>
+        <ul class="nav-links">
+          <li><a href="index.html#profile">About</a></li>
+          <li><a href="index.html#research-header">Research</a></li>
+          <li><a href="robot.html">Robots</a></li>
+          <li><a href="photograph.html">Photography</a></li>
+        </ul>
+      </div>
+    </nav>
+    
+    <nav id="hamburger-nav">
+      <div class="hamburger-menu">
+        <div class="hamburger-icon" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul class="menu-links">
+          <li><a href="index.html#profile" onclick="toggleMenu()">About</a></li>
+          <li><a href="index.html#research-header" onclick="toggleMenu()">Research</a></li>
+          <li><a href="robot.html" onclick="toggleMenu()">Robots</a></li>
+          <li><a href="photograph.html" onclick="toggleMenu()">Photography</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="focus-page-header">
+      <a class="focus-back" href="index.html">&larr; Jiaxun Liu</a>
+      <p class="focus-eyebrow">Research direction</p>
+      <h1 class="focus-page-title">Beyond task execution: toward robots that feel and express</h1>
+      <p class="focus-page-desc">Robots that do more than complete tasks: they sense the world through novel channels such as sound and vibration, and express themselves to the people around them through self-modeling.</p>
+    </section>
+
+    <section class="research-section reveal">
+      <div class="r_section__pic-container">
+        <a href="https://www.youtube.com/watch?v=MvSYdLMsvx4" target="_blank" rel="noopener" class="video-canvas" aria-label="Watch the SonicSense video">
+          <video autoplay loop muted>
+            <source src="./assets/SonicSense.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <span class="play-badge" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="r_section__text">
+        <p class="r_section__text__p4">SonicSense: Object Perception from In-Hand Acoustic Vibration</p>
+        <p class="r_section__text__p5"><strong>Jiaxun Liu</strong>, Boyuan Chen <span class="conference">CoRL2024</span></p>
+        <p>
+          <a href="https://generalroboticslab.com/SonicSense" class="r_section__text__link">Website</a> /
+          <a href="https://arxiv.org/abs/2406.17932" class="r_section__text__link">Paper</a> /
+          <a href="https://www.youtube.com/watch?v=MvSYdLMsvx4" class="r_section__text__link">Video</a>
+        </p>
+        <p>
+          <a href="https://www.youtube.com/watch?v=LDwE0e6AkGQ" class="r_section__text__link"><span class="press-release">Press: ASME</span></a>
+        </p>
+      </div>
+    </section>
+
+    <section class="research-section reveal">
+      <div class="r_section__pic-container">
+        <a href="https://www.youtube.com/watch?v=m81_7rgGdxM" target="_blank" rel="noopener" class="video-canvas cover" aria-label="Watch the Shadow Dance video">
+          <video autoplay loop muted playsinline>
+            <source src="./assets/shadow_dance/shadow_teaser.mp4" type="video/mp4" />
+          </video>
+          <span class="play-badge" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="r_section__text">
+        <p class="r_section__text__p4">Robot Learning to Communicate through Projected Visual Abstractions</p>
+        <p class="r_section__text__p5">Danyang Yan*, Boyuan Wang*, <strong>Jiaxun Liu</strong>*, Boyuan Chen</p>
+        <p>
+          <a href="https://generalroboticslab.com/shadow" class="r_section__text__link">Website</a> /
+          <a href="https://arxiv.org/abs/2607.22434" class="r_section__text__link">Paper</a> /
+          <a href="https://www.youtube.com/watch?v=m81_7rgGdxM" class="r_section__text__link">Video</a>
+        </p>
+      </div>
+    </section>
+
+    <div class="focus-others">
+      <span>Other directions:</span>
+      <a href="design-principle-discovery.html">Design principle discovery</a> <a href="end-to-end-design.html">End-to-end automated robot design</a>
+      <a href="index.html#research-header">All research</a>
+    </div>
+
+    <script>
+      function toggleMenu() {
+        document.querySelector('.hamburger-icon').classList.toggle('open');
+        document.querySelector('.menu-links').classList.toggle('open');
+      }
+
+      // Close menu when clicking outside
+      document.addEventListener('click', function (event) {
+        const hamburgerMenu = document.querySelector('.hamburger-menu');
+        const menuLinks = document.querySelector('.menu-links');
+        if (!hamburgerMenu.contains(event.target) && menuLinks.classList.contains('open')) {
+          document.querySelector('.hamburger-icon').classList.remove('open');
+          menuLinks.classList.remove('open');
+        }
+      });
+
+      // Scroll-reveal: fade + slide elements into view as they enter the viewport
+      (function () {
+        const revealEls = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          revealEls.forEach(el => el.classList.add('in-view'));
+          return;
+        }
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
+        revealEls.forEach(el => observer.observe(el));
+      })();
+    </script>
+  </body>
+</html>

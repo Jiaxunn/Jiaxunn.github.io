@@ -797,14 +797,10 @@
     </nav>
 
     <main id="photograph-gallery">
-      <div class="gallery-header">
-        <h1>My Photography</h1>
-      </div>
-
       <div class="gallery-container">
         <div class="gallery">
           <div class="gallery-item" onclick="openLightbox(this, 0)">
-            <img src="./assets/photograph/2026_IROS.jpg" alt="Workshop Best Paper - IROS Space Exploration and Sustained Operations Beyond Earth"
+            <img loading="lazy" style="aspect-ratio: 2000 / 1196;" src="./assets/web/photograph/2026_IROS.jpg" alt="Workshop Best Paper - IROS Space Exploration and Sustained Operations Beyond Earth"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -814,7 +810,7 @@
           </div>
 
           <div class="gallery-item wide" onclick="openLightbox(this, 1)">
-            <img src="./assets/photograph/2026_CEC8C3C9-2D70-4023-9968-18F786C072BE.jpg" alt="Duke Chapel, Oct 2026"
+            <img loading="lazy" style="aspect-ratio: 2000 / 1264;" src="./assets/web/photograph/2026_CEC8C3C9-2D70-4023-9968-18F786C072BE.jpg" alt="Duke Chapel, Oct 2026"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -824,7 +820,7 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 2)">
-            <img src="./assets/photograph/2026_ap_news.jpeg" alt="AP News"
+            <img loading="lazy" style="aspect-ratio: 599 / 399;" src="./assets/web/photograph/2026_ap_news.jpg" alt="AP News"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -834,7 +830,7 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 3)">
-            <img src="./assets/photograph/2026ap_news_2.jpeg" alt="AP News"
+            <img loading="lazy" style="aspect-ratio: 980 / 653;" src="./assets/web/photograph/2026ap_news_2.jpg" alt="AP News"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -844,8 +840,8 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 4)">
-            <video autoplay muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
-              <source src="./assets/photograph/2025_trip.mov" type="video/mp4" />
+            <video preload="none" data-autoplay poster="./assets/web/photograph/2025_trip.poster.jpg" style="aspect-ratio: 1280 / 720;" muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
+              <source src="./assets/web/photograph/2025_trip.mp4" type="video/mp4" />
             </video>
             <div class="gallery-overlay">
               <div class="overlay-title">Nov 28, 2025</div>
@@ -853,7 +849,7 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 5)">
-            <img src="./assets/photograph/2025_05122025.jpg" alt="May 12, 2025"
+            <img loading="lazy" style="aspect-ratio: 2000 / 1500;" src="./assets/web/photograph/2025_05122025.jpg" alt="May 12, 2025"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -863,7 +859,7 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 6)">
-            <img src="./assets/photograph/2024_corl_.jpg" alt="CoRL 2024"
+            <img loading="lazy" style="aspect-ratio: 2000 / 1500;" src="./assets/web/photograph/2024_corl_.jpg" alt="CoRL 2024"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -873,7 +869,7 @@
           </div>
 
           <div class="gallery-item wide" onclick="openLightbox(this, 7)">
-            <img src="./assets/photograph/2023_12222023.jpg" alt="Dec 22, 2023"
+            <img loading="lazy" style="aspect-ratio: 2000 / 1500;" src="./assets/web/photograph/2023_12222023.jpg" alt="Dec 22, 2023"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -883,7 +879,7 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 8)">
-            <img src="./assets/photograph/2023_05252023.jpg" alt="May 25, 2023"
+            <img loading="lazy" style="aspect-ratio: 2000 / 1125;" src="./assets/web/photograph/2023_05252023.jpg" alt="May 25, 2023"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -893,7 +889,7 @@
           </div>
 
           <div class="gallery-item wide" onclick="openLightbox(this, 9)">
-            <img src="./assets/photograph/2022_12102022.png" alt="Dec 10, 2022"
+            <img loading="lazy" style="aspect-ratio: 1170 / 783;" src="./assets/web/photograph/2022_12102022.jpg" alt="Dec 10, 2022"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -903,7 +899,7 @@
           </div>
 
           <div class="gallery-item wide" onclick="openLightbox(this, 10)">
-            <img src="./assets/photograph/2022_12102022-2.png" alt="Dec 10, 2022"
+            <img loading="lazy" style="aspect-ratio: 1170 / 786;" src="./assets/web/photograph/2022_12102022-2.jpg" alt="Dec 10, 2022"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -1502,6 +1498,29 @@
           timeout = setTimeout(later, wait);
         };
       }
+
+
+      // Load and play gallery videos only when they are near the screen; pause them off screen.
+      // Videos start with preload="none" and a poster frame, so the page opens without downloading them.
+      (function () {
+        const videos = document.querySelectorAll('.gallery-item video[data-autoplay]');
+        if (!('IntersectionObserver' in window)) {
+          videos.forEach(v => { v.preload = 'auto'; v.play().catch(() => {}); });
+          return;
+        }
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const v = entry.target;
+            if (entry.isIntersecting) {
+              if (v.preload !== 'auto') v.preload = 'auto';
+              v.play().catch(() => {});
+            } else if (!v.paused) {
+              v.pause();
+            }
+          });
+        }, { rootMargin: '300px 0px' });
+        videos.forEach(v => observer.observe(v));
+      })();
 
       // Initialize and handle window events
       window.addEventListener('load', () => {

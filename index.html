@@ -8,918 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        --color-accent: #012169;
-        --color-accent-strong: #012169;
-        --color-accent-soft: #e3e9e1;
-        --color-text: #1d2733;
-        --color-text-muted: #6f7a70;
-        --color-bg: #fcfbfa;
-        --color-card: #f4f3f2;
-        --shadow-card: 0 4px 24px rgba(1, 33, 105, 0.06);
-        --shadow-card-hover: 0 12px 36px rgba(1, 33, 105, 0.14);
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        line-height: 1.6;
-        color: var(--color-text);
-        background-color: var(--color-bg);
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
-
-      /* Ambient light: a soft greige glow with fine grain (the coloured light is the scrolling gradient below), held still while the page scrolls.
-         A fixed layer is used instead of background-attachment: fixed, which phones handle poorly. */
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background-image:
-          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-          radial-gradient(55% 45% at 12% 22%, rgba(196, 189, 186, 0.55), rgba(196, 189, 186, 0) 70%),
-          radial-gradient(40% 35% at 78% 8%, rgba(1, 33, 105, 0.06), rgba(1, 33, 105, 0) 70%);
-        background-size: 160px 160px, 100% 100%, 100% 100%;
-      }
-
-      /* The coloured light: a static gradient map that scrolls with the page.
-         Blue (right) and purple (left) glows alternate down the page, repeating every 1400px. */
-      body {
-        background-image:
-          radial-gradient(52% 23% at 90% 26%, rgba(1, 33, 105, 0.195), rgba(1, 33, 105, 0) 100%),
-          radial-gradient(52% 23% at 10% 76%, rgba(98, 70, 130, 0.26), rgba(98, 70, 130, 0) 100%);
-        background-size: 100% 1400px;
-        background-repeat: repeat-y;
-      }
-
-      /* Navigation: a simple floating frosted pill */
-      #desktop-nav,
-      #hamburger-nav {
-        position: fixed;
-        z-index: 1000;
-        background: rgba(250, 248, 246, 0.72);
-        backdrop-filter: blur(16px) saturate(160%);
-        -webkit-backdrop-filter: blur(16px) saturate(160%);
-        border: 1px solid rgba(221, 216, 213, 0.9);
-        box-shadow: 0 4px 18px rgba(60, 50, 45, 0.08);
-      }
-
-      #desktop-nav {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        top: 12px;
-        left: 50%;
-        transform: translateX(-50%);
-        height: 54px;
-        padding: 0 10px;
-        border-radius: 999px;
-      }
-
-      .nav-links {
-        display: flex;
-        list-style: none;
-        gap: 0.25rem;
-      }
-
-      .nav-links a {
-        display: block;
-        text-decoration: none;
-        color: var(--color-text);
-        font-weight: 500;
-        font-size: 1.08rem;
-        padding: 0.5rem 1.15rem;
-        border-radius: 999px;
-        transition: background-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
-      }
-
-      .nav-links a:hover {
-        background-color: rgba(1, 33, 105, 0.07);
-        color: var(--color-accent);
-      }
-
-      /* Hamburger Menu */
-      #hamburger-nav {
-        display: none;
-        top: 10px;
-        left: 12px;
-        right: 12px;
-        height: 52px;
-        border-radius: 26px;
-      }
-
-      .hamburger-menu {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        height: 100%;
-        padding: 0 1.25rem;
-      }
-
-      .hamburger-icon {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        height: 24px;
-        width: 30px;
-        cursor: pointer;
-      }
-
-      .hamburger-icon span {
-        width: 100%;
-        height: 2px;
-        background-color: #333;
-        transition: all 0.3s ease-in-out;
-      }
-
-      .hamburger-icon.open span:first-child {
-        transform: rotate(-45deg) translate(-5px, 6px);
-      }
-
-      .hamburger-icon.open span:nth-child(2) {
-        opacity: 0;
-      }
-
-      .hamburger-icon.open span:last-child {
-        transform: rotate(45deg) translate(-5px, -6px);
-      }
-
-      .menu-links {
-        position: absolute;
-        top: calc(100% + 8px);
-        right: 0;
-        border-radius: 20px;
-        background: rgba(226, 221, 218, 0.62);
-        backdrop-filter: blur(22px) saturate(180%);
-        -webkit-backdrop-filter: blur(22px) saturate(180%);
-        width: 200px;
-        max-height: 0;
-        overflow: hidden;
-        transition: all 0.3s ease-in-out;
-        box-shadow: 0 10px 30px rgba(60, 50, 45, 0.16);
-        list-style: none;
-      }
-
-      .menu-links.open {
-        max-height: 300px;
-      }
-
-      .menu-links li {
-        padding: 0;
-      }
-
-      .menu-links a {
-        display: block;
-        padding: 1rem;
-        text-decoration: none;
-        color: #333;
-        font-size: 1.3rem;
-        transition: background-color 0.3s ease;
-      }
-
-      .menu-links a:hover {
-        background-color: rgba(255, 255, 255, 0.45);
-      }
-
-      /* Profile Section */
-      #profile {
-        display: flex;
-        align-items: center;
-        min-height: 100vh;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 100px 2rem 2rem;
-        gap: 6rem;
-      }
-
-      .section__pic-container {
-        flex: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-
-      .section__pic-container {
-        position: relative;
-        perspective: 1400px;
-      }
-
-      .photo-card {
-        position: relative;
-        z-index: 3;
-        width: 320px;
-        height: 400px;
-        max-width: 100%;
-        margin: 0 auto;
-        padding: 18px 18px 22px;
-        cursor: pointer;
-        transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
-      }
-
-      /* Side-by-side layout: a moderate 4:5 photo, vertically centred against the text */
-      @media screen and (min-width: 769px) {
-        .section__pic-container {
-          flex: 0 0 auto;
-        }
-
-        .photo-card {
-          width: clamp(240px, 27vw, 340px);
-          height: auto;
-          aspect-ratio: 858 / 1072;
-        }
-      }
-
-      .photo-link {
-        display: contents;
-      }
-
-      /* "View my photography" hint that fades in below the profile photo on hover */
-      .photo-card::after {
-        content: 'View My Photography →';
-        position: absolute;
-        bottom: -48px;
-        left: 50%;
-        transform: translateX(-50%) translateY(8px);
-        padding: 0.5rem 1.1rem;
-        background: var(--color-accent);
-        color: #ffffff;
-        border-radius: 999px;
-        font-size: 0.9rem;
-        font-weight: 500;
-        white-space: nowrap;
-        opacity: 0;
-        pointer-events: none;
-        box-shadow: 0 6px 18px rgba(13, 38, 76, 0.22);
-        transition: opacity 0.3s ease, transform 0.3s ease;
-      }
-
-      .photo-card:hover::after,
-      .section__pic-container:hover .photo-card::after {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-      }
-
-      /* Back cards live in the container's stacking context so fly-outs can sit above them */
-      .section__pic-container::before,
-      .section__pic-container::after {
-        content: '';
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 320px;
-        height: 400px;
-        background-color: #1d2733;
-        background-image: url('./assets/duke_chapel.png');
-        background-size: cover;
-        background-position: center 30%;
-        background-repeat: no-repeat;
-        border-radius: 14px;
-        box-shadow: 0 2px 6px rgba(13, 38, 76, 0.18);
-        z-index: 0;
-        display: none; /* plain-photo style: chapel back cards hidden */
-        transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
-                    filter 0.55s ease,
-                    box-shadow 0.55s ease;
-      }
-
-      .section__pic-container::before {
-        transform: translate(calc(-50% + 8px), calc(-50% + 10px)) rotate(3deg);
-        filter: brightness(0.92);
-      }
-
-      .section__pic-container::after {
-        transform: translate(calc(-50% - 9px), calc(-50% + 6px)) rotate(-4deg);
-        filter: brightness(0.85);
-        background-image: url('./assets/duke_chapel_2.png');
-      }
-
-      .photo-card:hover {
-        transform: rotate(0deg) rotateY(0deg) rotateX(0deg) translateY(-4px);
-      }
-
-      .section__pic-container:hover::before {
-        transform: translate(calc(-50% + 90px), calc(-50% - 71px)) rotate(9deg);
-        filter: brightness(1);
-        box-shadow: 0 10px 24px rgba(13, 38, 76, 0.20);
-      }
-
-      .section__pic-container:hover::after {
-        transform: translate(calc(-50% - 98px), calc(-50% - 57px)) rotate(-11deg);
-        filter: brightness(1);
-        box-shadow: 0 10px 24px rgba(13, 38, 76, 0.20);
-      }
-
-      /* Fly-out cutout objects: start centered behind the photo, then expand outward */
-      .fly-out {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: auto;
-        z-index: 1;
-        pointer-events: none;
-        transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
-        filter:
-          drop-shadow( 2px  0   0 #ffffff)
-          drop-shadow(-2px  0   0 #ffffff)
-          drop-shadow( 0    2px 0 #ffffff)
-          drop-shadow( 0   -2px 0 #ffffff)
-          drop-shadow( 1.4px  1.4px 0 #ffffff)
-          drop-shadow(-1.4px  1.4px 0 #ffffff)
-          drop-shadow( 1.4px -1.4px 0 #ffffff)
-          drop-shadow(-1.4px -1.4px 0 #ffffff)
-          drop-shadow(0 8px 16px rgba(13, 38, 76, 0.22));
-      }
-
-      .fly-out.cat {
-        height: 180px;
-        transform: translate(-70%, -50%) rotate(10deg);
-        filter:
-          brightness(1.2) contrast(1.08)
-          drop-shadow( 2px  0   0 #ffffff)
-          drop-shadow(-2px  0   0 #ffffff)
-          drop-shadow( 0    2px 0 #ffffff)
-          drop-shadow( 0   -2px 0 #ffffff)
-          drop-shadow( 1.4px  1.4px 0 #ffffff)
-          drop-shadow(-1.4px  1.4px 0 #ffffff)
-          drop-shadow( 1.4px -1.4px 0 #ffffff)
-          drop-shadow(-1.4px -1.4px 0 #ffffff)
-          drop-shadow(0 8px 16px rgba(13, 38, 76, 0.22));
-      }
-
-      .fly-out.basketball {
-        height: 120px;
-        transform: translate(-30%, -50%) rotate(6deg);
-      }
-
-      .fly-out.music {
-        height: 150px;
-        transform: translate(-50%, -50%) rotate(6deg);
-      }
-
-      .section__pic-container:hover .fly-out.cat {
-        transform: translate(-170%, -100%) rotate(-18deg);
-      }
-
-      .section__pic-container:hover .fly-out.basketball {
-        transform: translate(290%, -50%) rotate(22deg);
-      }
-
-      .section__pic-container:hover .fly-out.music {
-        transform: translate(0%, -170%) rotate(-8deg);
-      }
-
-      .photo-card img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 0;
-        pointer-events: none;
-        box-shadow: 0 10px 24px rgba(13, 38, 76, 0.20);
-      }
-
-      .section__text {
-        flex: 1;
-        text-align: left;
-        font-family: 'Crimson Text', 'Songti SC', SimSun, Georgia, 'Times New Roman', serif;
-      }
-
-      .section__text__p1 {
-        font-size: 1.35rem;
-        color: var(--color-text-muted);
-        margin-bottom: 0.5rem;
-        letter-spacing: 0.02em;
-      }
-
-      .title {
-        font-size: 3rem;
-        margin-bottom: 1rem;
-        color: var(--color-accent-strong);
-        font-weight: 700;
-        letter-spacing: 0;
-      }
-
-      .section__text__p2 {
-        font-size: 1.25rem;
-        margin-bottom: 1rem;
-        color: var(--color-text);
-      }
-
-      .section__text__p3,
-      .section__text__p4,
-      .section__text__p5 {
-        color: var(--color-accent);
-        text-decoration: none;
-        font-weight: 600;
-      }
-
-      .section__text__p3:hover,
-      .section__text__p4:hover,
-      .section__text__p5:hover {
-        text-decoration: underline;
-      }
-
-      .icon {
-        width: 24px;
-        height: 24px;
-        margin-left: 8px;
-        cursor: pointer;
-        vertical-align: middle;
-        transition: transform 0.3s ease;
-      }
-
-      .icon:hover {
-        transform: scale(1.1);
-      }
-
-      /* Text contact links, separated by middle dots (matches the CV header) */
-      #socials-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        align-items: center;
-        row-gap: 0.3rem;
-        margin-top: 2rem;
-        font-size: 1.25rem;
-      }
-
-      #socials-container a {
-        color: var(--color-accent);
-        text-decoration: none;
-        font-weight: 400;
-      }
-
-      #socials-container a:hover {
-        text-decoration: underline;
-      }
-
-      #socials-container a:not(:last-child)::after {
-        content: '·';
-        display: inline-block;
-        margin: 0 0.6rem;
-        color: var(--color-text-muted);
-        text-decoration: none;
-      }
-
-      /* Toast that appears when the email address is clicked */
-      #copy-toast {
-        position: fixed;
-        bottom: 2rem;
-        left: 50%;
-        transform: translateX(-50%) translateY(20px);
-        padding: 0.7rem 1.3rem;
-        background: var(--color-accent-strong);
-        color: #ffffff;
-        border-radius: 999px;
-        font-size: 0.95rem;
-        font-weight: 500;
-        box-shadow: 0 8px 24px rgba(13, 38, 76, 0.28);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.25s ease, transform 0.25s ease;
-        z-index: 2000;
-      }
-
-      #copy-toast.show {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-      }
-
-      /* Scroll reveal animation */
-      .reveal {
-        opacity: 0;
-        transform: translateY(40px);
-        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        will-change: opacity, transform;
-      }
-
-      .reveal.in-view {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .research-section.reveal .r_section__pic-container {
-        opacity: 0;
-        transform: translateX(-30px);
-        transition: opacity 0.7s ease-out 0.15s, transform 0.7s ease-out 0.15s;
-      }
-
-      .research-section.reveal .r_section__text {
-        opacity: 0;
-        transform: translateX(30px);
-        transition: opacity 0.7s ease-out 0.25s, transform 0.7s ease-out 0.25s;
-      }
-
-      .research-section.reveal.in-view .r_section__pic-container,
-      .research-section.reveal.in-view .r_section__text {
-        opacity: 1;
-        transform: translateX(0);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .reveal,
-        .research-section.reveal .r_section__pic-container,
-        .research-section.reveal .r_section__text {
-          opacity: 1 !important;
-          transform: none !important;
-          transition: none !important;
-        }
-      }
-
-      /* Research Header */
-      #research-header {
-        background-color: transparent;
-        color: var(--color-accent-strong);
-        padding: 3rem 2rem;
-        text-align: center;
-        margin-top: 2rem;
-      }
-
-      .r_title_left {
-        font-size: 2.5rem;
-        font-weight: 700;
-        margin: 0;
-        position: relative;
-        padding-bottom: 1rem;
-        letter-spacing: -0.01em;
-      }
-
-      .r_title_left::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 60px;
-        height: 3px;
-        background: linear-gradient(90deg, var(--color-accent), var(--color-accent-strong));
-        border-radius: 2px;
-      }
-
-      /* Research Sections — card treatment */
-      .research-section {
-        max-width: 1100px;
-        margin: 0 auto 2rem;
-        padding: 2.5rem;
-        display: flex;
-        align-items: center;
-        gap: 3rem;
-        /* Same frosted surface as the top bar */
-        background-color: rgba(250, 248, 246, 0.72);
-        backdrop-filter: blur(16px) saturate(160%);
-        -webkit-backdrop-filter: blur(16px) saturate(160%);
-        border: 1px solid rgba(221, 216, 213, 0.9);
-        border-radius: 0;
-        box-shadow: 0 4px 18px rgba(60, 50, 45, 0.08);
-        transition: transform 0.35s ease, box-shadow 0.35s ease;
-      }
-
-      .research-section:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 30px rgba(60, 50, 45, 0.14);
-      }
-
-      .research-section:nth-child(even) {
-        flex-direction: row-reverse;
-      }
-
-      .r_section__pic-container {
-        flex: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-
-      .r_section__pic-container .video-canvas {
-        width: 100%;
-        max-width: 400px;
-        aspect-ratio: 16 / 9;
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 6px 20px rgba(13, 38, 76, 0.08);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-      }
-
-      .r_section__pic-container .video-canvas video,
-      .r_section__pic-container .video-canvas img {
-        max-width: 100%;
-        max-height: 100%;
-        width: auto;
-        height: auto;
-        display: block;
-      }
-
-      /* Full-bleed variant: media covers the whole canvas with no white letterboxing */
-      .r_section__pic-container .video-canvas.cover {
-        background: transparent;
-      }
-
-      /* Teaser that links out to a video: shows a play badge on hover */
-      .r_section__pic-container a.video-canvas {
-        position: relative;
-        text-decoration: none;
-        cursor: pointer;
-      }
-
-      .r_section__pic-container a.video-canvas::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.25);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        z-index: 1;
-      }
-
-      .r_section__pic-container a.video-canvas:hover::before {
-        opacity: 1;
-      }
-
-      .play-badge {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0.8);
-        width: 68px;
-        height: 68px;
-        border-radius: 50%;
-        background: rgba(0, 0, 0, 0.6);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        pointer-events: none;
-        z-index: 2;
-        transition: opacity 0.3s ease, transform 0.3s ease;
-      }
-
-      /* Triangular play glyph */
-      .play-badge::after {
-        content: '';
-        border-style: solid;
-        border-width: 12px 0 12px 20px;
-        border-color: transparent transparent transparent #ffffff;
-        margin-left: 5px;
-      }
-
-      .r_section__pic-container a.video-canvas:hover .play-badge {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-      }
-
-      .r_section__pic-container .video-canvas.cover video,
-      .r_section__pic-container .video-canvas.cover img {
-        width: 100%;
-        height: 100%;
-        max-width: none;
-        max-height: none;
-        object-fit: cover;
-        transform: scale(1.3);
-      }
-
-      .r_section__text {
-        flex: 1;
-      }
-
-      .r_section__text__p4 {
-        font-size: 1.5rem;
-        font-weight: 600;
-        margin-bottom: 1rem;
-        color: var(--color-accent-strong);
-        line-height: 1.4;
-        letter-spacing: -0.01em;
-      }
-
-      .r_section__text__p5 {
-        font-size: 1rem;
-        color: #000000;
-        margin-bottom: 1rem;
-      }
-
-      /* Subtle accolade line (e.g., Altmetric ranking) under a paper's author/venue row */
-      .r_section__text__highlight {
-        font-size: 0.95rem;
-        font-style: italic;
-        color: var(--color-accent);
-        margin-bottom: 0.75rem;
-      }
-
-      .conference {
-        font-weight: 600;
-        color: var(--color-accent);
-        background-color: var(--color-accent-soft);
-        padding: 0.2rem 0.5rem;
-        border-radius: 4px;
-        font-size: 0.9rem;
-      }
-
-      .conference.science-robotics {
-        color: #9b1c2e;
-        background-color: #fadadd;
-      }
-
-      .press-release {
-        font-weight: 600;
-        color: #1b6b3a;
-        background-color: #d6f0dc;
-        padding: 0.2rem 0.5rem;
-        border-radius: 4px;
-        font-size: 0.9rem;
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
-      }
-
-      .press-release a {
-        color: inherit;
-        text-decoration: none;
-        font-weight: 600;
-        transition: text-decoration 0.2s ease;
-      }
-
-      .press-release a:hover {
-        text-decoration: underline;
-      }
-
-      /* Extra breathing room above the press/award row so it sits visually separated from Website/Paper/Video */
-      .r_section__text p:has(.press-release) {
-        margin-top: 0.6rem;
-      }
-
-      .r_section__text__link {
-        color: var(--color-accent);
-        text-decoration: none;
-        font-weight: 500;
-        margin-right: 0.5rem;
-        transition: color 0.3s ease;
-      }
-
-      .r_section__text__link:hover {
-        color: var(--color-accent-strong);
-        text-decoration: underline;
-      }
-
-      /* Responsive Design */
-      @media screen and (max-width: 1024px) {
-        .title {
-          font-size: 2.5rem;
-        }
-        
-        #profile {
-          gap: 4rem;
-        }
-        
-        .research-section {
-          gap: 2rem;
-        }
-      }
-
-      @media screen and (max-width: 768px) {
-        #desktop-nav {
-          display: none;
-        }
-
-        #hamburger-nav {
-          display: block;
-        }
-
-        #profile {
-          flex-direction: column;
-          text-align: center;
-          padding: 80px 1rem 1rem;
-          gap: 2rem;
-        }
-
-        .title {
-          font-size: 2rem;
-        }
-
-        .section__text__p1 {
-          font-size: 1.15rem;
-        }
-
-        .section__text__p2 {
-          font-size: 1.15rem;
-        }
-
-        .research-section {
-          flex-direction: column !important;
-          text-align: center;
-          padding: 2rem 1rem;
-          gap: 2rem;
-        }
-
-        .r_section__text__p4 {
-          font-size: 1.3rem;
-        }
-
-        .r_title_left {
-          font-size: 2rem;
-        }
-
-        #research-header {
-          padding: 2rem 1rem;
-        }
-
-        .press-release {
-          display: block;
-          margin-left: 0rem;
-          margin-top: 1rem;
-        }
-
-        /* Keep the profile photo, chapel back cards, and fly-outs proportional on phones */
-        .photo-card,
-        .section__pic-container::before,
-        .section__pic-container::after {
-          width: 260px;
-          height: 325px;
-        }
-
-        .fly-out.cat { height: 146px; }
-        .fly-out.basketball { height: 98px; }
-        .fly-out.music { height: 122px; }
-      }
-
-      @media screen and (max-width: 480px) {
-        .title {
-          font-size: 1.8rem;
-        }
-
-        .section__text__p1 {
-          font-size: 1.05rem;
-        }
-
-        .section__text__p2 {
-          font-size: 1.05rem;
-        }
-
-        .r_section__text__p4 {
-          font-size: 1.2rem;
-        }
-
-        .r_title_left {
-          font-size: 1.8rem;
-        }
-
-        #profile {
-          padding: 80px 0.5rem 0.5rem;
-        }
-
-        .research-section {
-          padding: 1.5rem 0.5rem;
-        }
-
-        #research-header {
-          padding: 1.5rem 0.5rem;
-        }
-
-        /* Shrink one more step for very narrow screens */
-        .photo-card,
-        .section__pic-container::before,
-        .section__pic-container::after {
-          width: 220px;
-          height: 275px;
-        }
-
-        .fly-out.cat { height: 124px; }
-        .fly-out.basketball { height: 83px; }
-        .fly-out.music { height: 103px; }
-      }
-
-      /* Smooth scrolling */
-      html {
-        scroll-behavior: smooth;
-      }
-
-      /* Loading animation */
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .section__text,
-      .r_section__text {
-        animation: fadeInUp 0.8s ease-out;
-      }
-    </style>
+    <link rel="stylesheet" href="site.css" />
   </head>
   <body>
     <!-- Navigation -->
@@ -961,27 +50,54 @@
       </div>
       <div class="section__text">
         <h1 class="title">Jiaxun <span style="font-size: 0.6em;">加勋</span> Liu <span style="font-size: 0.6em;">刘</span></h1>
-        <p class="section__text__p2">
-          PhD student at <strong><a href="http://duke.edu/" class="section__text__p5">Duke University</a></strong>
-          <img src="./assets/duke-university-logo.png" alt="Duke University logo" class="icon" onclick="location.href='https://duke.edu/'" />
-        </p>
+        <div class="intro-meta">
+          <p class="section__text__p2">
+            PhD student at <strong><a href="http://duke.edu/" class="section__text__p5">Duke University</a></strong>
+            <img src="./assets/duke-university-logo.png" alt="Duke University logo" class="icon" onclick="location.href='https://duke.edu/'" />
+          </p>
+          <div id="socials-container">
+            <a href="#" title="Copy email address" onclick="copyEmail(); return false;">Contact</a>
+            <a href="https://scholar.google.com/citations?user=T7Eoo6cAAAAJ&hl=en">Google Scholar</a>
+            <a href="https://github.com/Jiaxunn">GitHub</a>
+            <a href="https://www.linkedin.com/in/jiaxun-liu-5b26b6242/">LinkedIn</a>
+          </div>
+        </div>
         <p class="section__text__p2">
           I'm fortunate to be advised by Professor <strong><a href="http://boyuanchen.com/" class="section__text__p3">Boyuan Chen</a></strong>
           at the <strong><a href="http://generalroboticslab.com/" class="section__text__p4">General Robotics Lab</a></strong>
           <img src="./assets/GRL_Logo.png" alt="General Robotics Lab logo" class="icon" onclick="location.href='http://generalroboticslab.com/'" />
         </p>
-        <p class="section__text__p2">
-          My research focuses on <strong>autonomous robot design</strong>: How can robots autonomously learn and harness physics to design, build, improve and express themselves, co-evolving their morphology and control policies as biological organisms do? What can this process reveal about biological intelligence, and <strong>how might intelligence emerge differently in robots</strong>? I like to think outside the box and seek unconventional solutions with a full-stack mindset.
-        </p>
+        <div class="focus-flow">
+          <div class="flow-root">
+            <p class="flow-root__text">
+              My research focuses on <strong>autonomous robot design</strong>: How can robots autonomously learn and harness physics to design, build, improve and express themselves, co-evolving their morphology and control policies as biological organisms do? What can this process reveal about biological intelligence, and <strong>how might intelligence emerge differently in robots</strong>? I like to think outside the box and seek unconventional solutions with a full-stack mindset.
+            </p>
+          </div>
+          <svg class="flow-sankey" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="sankey-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#012169" stop-opacity="0.35"/><stop offset="1" stop-color="#012169"/></linearGradient>
+              <linearGradient id="sankey-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b6b3a" stop-opacity="0.35"/><stop offset="1" stop-color="#1b6b3a"/></linearGradient>
+              <linearGradient id="sankey-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#624682" stop-opacity="0.35"/><stop offset="1" stop-color="#624682"/></linearGradient>
+            </defs>
+            <path class="flow-band b1" />
+            <path class="flow-band b2" />
+            <path class="flow-band b3" />
+          </svg>
+          <div class="flow-branches">
+            <a class="flow-node" href="design-principle-discovery.html">
+              <span class="flow-node__title">Design principle discovery</span>
+            </a>
+            <a class="flow-node" href="end-to-end-design.html">
+              <span class="flow-node__title">End-to-end automated robot design</span>
+            </a>
+            <a class="flow-node" href="feel-and-express.html">
+              <span class="flow-node__title">Beyond task execution: toward robots that feel and express</span>
+            </a>
+          </div>
+        </div>
         <p class="section__text__p2">
           Imagine a future where AI and robots take over our labor, what will we do? We enjoy the arts and investigate deeper questions! Outside research, I enjoy music, filmmaking, and design at the intersection of art and robotics.
         </p>
-        <div id="socials-container">
-          <a href="#" title="Copy email address" onclick="copyEmail(); return false;">Contact</a>
-          <a href="https://scholar.google.com/citations?user=T7Eoo6cAAAAJ&hl=en">Google Scholar</a>
-          <a href="https://github.com/Jiaxunn">GitHub</a>
-          <a href="https://www.linkedin.com/in/jiaxun-liu-5b26b6242/">LinkedIn</a>
-        </div>
       </div>
     </section>
 
@@ -1028,7 +144,8 @@
         <p>
           <a href="https://generalroboticslab.com/Argus" class="r_section__text__link">Website</a> /
           <a href="https://www.science.org/doi/10.1126/scirobotics.aec1725" class="r_section__text__link">Paper</a> /
-          <a href="https://www.youtube.com/watch?v=Nd-I4YNQEuY" class="r_section__text__link">Video</a>
+          <a href="https://www.youtube.com/watch?v=Nd-I4YNQEuY" class="r_section__text__link">Video</a> /
+          <a href="https://github.com/generalroboticslab/Argus" class="r_section__text__link">Code</a>
         </p>
         <p>
           <span class="press-release">Press: <a href="https://apnews.com/article/robot-duke-argus-6ba9651ba6553ebc4405ffc07a26afed">AP News</a>, <a href="https://abcnews.com/US/wireStory/introducing-argus-robot-20-legs-eyes-built-move-133359106">ABC News</a>, <a href="https://spectrum.ieee.org/video-friday-rabona-soccer">IEEE Spectrum</a>, <a href="https://www.washingtonpost.com/business/2026/05/27/robot-duke-argus/7fa95608-59f9-11f1-8a9d-afb1148204e1_story.html">Washington Post</a>, <a href="https://www.popsci.com/technology/unstoppable-blob-robot/">Popular Science</a>, <a href="https://fortune.com/2026/05/28/duke-argus-robot-20-legs-nightmare-omnidirectional/">Fortune</a></span>
@@ -1052,7 +169,8 @@
         <p>
           <a href="https://generalroboticslab.com/Text2Robot" class="r_section__text__link">Website</a> /
           <a href="https://arxiv.org/abs/2406.19963" class="r_section__text__link">Paper</a> /
-          <a href="https://www.youtube.com/watch?v=Cwq7G6OUeGg&feature=youtu.be" class="r_section__text__link">Video</a>
+          <a href="https://www.youtube.com/watch?v=Cwq7G6OUeGg&feature=youtu.be" class="r_section__text__link">Video</a> /
+          <a href="https://github.com/generalroboticslab/Text2Robot" class="r_section__text__link">Code</a>
         </p>
         <p>
           <a href="https://sites.google.com/view/vcc-2024/2024-winner" class="r_section__text__link"><span class="press-release">Innovation Award (ALIFE-VCC2024) </span></a>
@@ -1084,9 +202,87 @@
       </div>
     </section>
 
+    <section class="research-section reveal">
+      <div class="r_section__pic-container">
+        <a href="https://generalroboticslab.com/cartesian_handv1" target="_blank" rel="noopener" class="video-canvas cover" aria-label="Open the Cartesian Hand project page">
+          <img class="still" src="./assets/cartesian_hand.jpg" alt="The Cartesian Hand holding a Rubik's cube" />
+        </a>
+      </div>
+      <div class="r_section__text">
+        <p class="r_section__text__p4">The Cartesian Hand: In-Hand Manipulation with All-Linear Fingers</p>
+        <p class="r_section__text__p5">Boxi Xia, Bokuan Li, Ryan Shin, Zijiang Yang, <strong>Jiaxun Liu</strong>, Boyuan Chen <span class="conference">Preprint 2026</span></p>
+        <p>
+          <a href="https://generalroboticslab.com/cartesian_handv1" class="r_section__text__link">Website</a> /
+          <a href="https://arxiv.org/abs/2609.25696" class="r_section__text__link">Paper</a> /
+          <a href="https://github.com/generalroboticslab/Cartesian_Hand" class="r_section__text__link">Code</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="research-section reveal">
+      <div class="r_section__pic-container">
+        <a href="https://generalroboticslab.com/DukeHumanoidV2" target="_blank" rel="noopener" class="video-canvas cover" aria-label="Open the Duke Humanoid V2 project page">
+          <img class="still" src="./assets/duke_humanoid_v2.jpg" alt="Duke Humanoid V2 tracking two targets with independently aimed cameras" />
+        </a>
+      </div>
+      <div class="r_section__text">
+        <p class="r_section__text__p4">Visible-Reachable Workspace for Perception-Aware Humanoid Design</p>
+        <p class="r_section__text__p5">Boxi Xia, Zijiang Yang, Ryan Shin, Bokuan Li, Eric Wun-Hao Lu, Jacob Lee, <strong>Jiaxun Liu</strong>, Boyuan Chen <span class="conference">Preprint 2026</span></p>
+        <p>
+          <a href="https://generalroboticslab.com/DukeHumanoidV2" class="r_section__text__link">Website</a> /
+          <a href="https://arxiv.org/abs/2609.08905" class="r_section__text__link">Paper</a> /
+          <a href="https://github.com/generalroboticslab/duke_humanoid_v2" class="r_section__text__link">Code</a> /
+          <a href="https://generalroboticslab.github.io/Duke_Humanoid_V2_OpenSource/" class="r_section__text__link">Hardware</a>
+        </p>
+      </div>
+    </section>
+
     <div id="copy-toast" role="status" aria-live="polite">Email copied</div>
 
     <script>
+      // Sankey bands in the intro: from the research statement down into each direction box
+      (function () {
+        const flow = document.querySelector('.focus-flow');
+        if (!flow) return;
+        const root = flow.querySelector('.flow-root');
+        const svg = flow.querySelector('.flow-sankey');
+        const bands = svg.querySelectorAll('.flow-band');
+        const nodes = flow.querySelectorAll('.flow-node');
+
+        function draw() {
+          const box = svg.getBoundingClientRect();
+          const r = root.getBoundingClientRect();
+          const W = box.width, H = box.height;
+          if (!W || !H) return;
+          svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+          // Outflow is gathered in the middle of the statement's bottom edge, then fans out
+          const outW = Math.min(r.width * 0.42, 300);
+          let x = r.left - box.left + (r.width - outW) / 2;
+          const seg = outW / nodes.length;
+          nodes.forEach((n, i) => {
+            const nb = n.getBoundingClientRect();
+            const inset = Math.min(14, nb.width * 0.08);
+            const t0 = x, t1 = x + seg;
+            const b0 = nb.left - box.left + inset, b1 = nb.right - box.left - inset;
+            const yTop = -1, yBot = H + 1, m = H * 0.55;
+            bands[i].setAttribute('d',
+              `M${t0},${yTop} C${t0},${m} ${b0},${H - m} ${b0},${yBot} ` +
+              `L${b1},${yBot} C${b1},${H - m} ${t1},${m} ${t1},${yTop} Z`);
+            x = t1;
+          });
+        }
+
+        nodes.forEach((n, i) => {
+          n.addEventListener('mouseenter', () => { flow.classList.add('has-hover'); bands[i].classList.add('is-active'); });
+          n.addEventListener('mouseleave', () => { flow.classList.remove('has-hover'); bands[i].classList.remove('is-active'); });
+        });
+
+        draw();
+        if ('ResizeObserver' in window) new ResizeObserver(draw).observe(flow);
+        else window.addEventListener('resize', draw);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+      })();
+
       const CONTACT_EMAIL = 'jiaxun.liu@duke.edu';
       let copyToastTimer = null;
 

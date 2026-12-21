@@ -818,15 +818,11 @@
     </nav>
 
     <main id="robot-gallery">
-      <div class="gallery-header">
-        <h1>My Robot Gallery</h1>
-      </div>
-      
       <div class="gallery-container">
         <div class="gallery">
           <!-- Gallery items with enhanced structure and error handling -->
           <div class="gallery-item" onclick="openLightbox(this, 0)">
-            <img src="./assets/robots/Argus/still_image.png" alt="Argus"
+            <img loading="lazy" style="aspect-ratio: 1920 / 1080;" src="./assets/web/robots/Argus/still_image.jpg" alt="Argus"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -836,8 +832,8 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 1)">
-            <video autoplay muted loop onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
-              <source src="./assets/robots/Argus/dynamic_symmetry.mp4" type="video/mp4" />
+            <video preload="none" data-autoplay poster="./assets/web/robots/Argus/dynamic_symmetry.poster.jpg" style="aspect-ratio: 712 / 1280;" muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
+              <source src="./assets/web/robots/Argus/dynamic_symmetry.mp4" type="video/mp4" />
             </video>
             <div class="gallery-overlay">
               <div class="overlay-title">Argus: Extreme Dynamic Symmetry</div>
@@ -846,8 +842,8 @@
           </div>
 
           <div class="gallery-item wide" onclick="openLightbox(this, 2)">
-            <video autoplay muted loop onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
-              <source src="./assets/robots/Argus/object_tracking.mp4" type="video/mp4" />
+            <video preload="none" data-autoplay poster="./assets/web/robots/Argus/object_tracking.poster.jpg" style="aspect-ratio: 1280 / 720;" muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
+              <source src="./assets/web/robots/Argus/object_tracking.mp4" type="video/mp4" />
             </video>
             <div class="gallery-overlay">
               <div class="overlay-title">Argus: Object Tracking</div>
@@ -856,8 +852,8 @@
           </div>
 
           <div class="gallery-item wide" onclick="openLightbox(this, 3)">
-            <video autoplay muted loop onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
-              <source src="./assets/robots/Argus/object_pushing.mp4" type="video/mp4" />
+            <video preload="none" data-autoplay poster="./assets/web/robots/Argus/object_pushing.poster.jpg" style="aspect-ratio: 1280 / 720;" muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
+              <source src="./assets/web/robots/Argus/object_pushing.mp4" type="video/mp4" />
             </video>
             <div class="gallery-overlay">
               <div class="overlay-title">Argus: Object Pushing</div>
@@ -866,8 +862,8 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 4)">
-            <video autoplay muted loop onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
-              <source src="./assets/robots/Argus/breath.MP4" type="video/mp4" />
+            <video preload="none" data-autoplay poster="./assets/web/robots/Argus/breath.poster.jpg" style="aspect-ratio: 1280 / 720;" muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
+              <source src="./assets/web/robots/Argus/breath.mp4" type="video/mp4" />
             </video>
             <div class="gallery-overlay">
               <div class="overlay-title">Argus: Breathing</div>
@@ -875,8 +871,8 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 5)">
-            <video autoplay muted loop onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
-              <source src="./assets/robots/Argus/flat_plane.mp4" type="video/mp4" />
+            <video preload="none" data-autoplay poster="./assets/web/robots/Argus/flat_plane.poster.jpg" style="aspect-ratio: 1280 / 720;" muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
+              <source src="./assets/web/robots/Argus/flat_plane.mp4" type="video/mp4" />
             </video>
             <div class="gallery-overlay">
               <div class="overlay-title">Argus: Rolling locomotion over a flat plane</div>
@@ -884,8 +880,8 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 6)">
-            <video autoplay muted loop onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
-              <source src="./assets/robots/Text2Robot_ICRA.mov" type="video/mp4" />
+            <video preload="none" data-autoplay poster="./assets/web/robots/Text2Robot_ICRA.poster.jpg" style="aspect-ratio: 720 / 964;" muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
+              <source src="./assets/web/robots/Text2Robot_ICRA.mp4" type="video/mp4" />
             </video>
             <div class="gallery-overlay">
               <div class="overlay-title">Text2Robot at ICRA2025</div>
@@ -893,7 +889,7 @@
           </div>
 
           <div class="gallery-item wide" onclick="openLightbox(this, 7)">
-            <img src="./assets/robots/text_to_robot.jpg" alt="Text2Robot Design Process"
+            <img loading="lazy" style="aspect-ratio: 1999 / 2000;" src="./assets/web/robots/text_to_robot.jpg" alt="Text2Robot Design Process"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -904,8 +900,8 @@
           </div>
 
           <div class="gallery-item wide" onclick="openLightbox(this, 8)">
-            <video autoplay muted loop onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
-              <source src="./assets/robots/sonic_sense.mp4" type="video/mp4" />
+            <video preload="none" data-autoplay poster="./assets/web/robots/sonic_sense.poster.jpg" style="aspect-ratio: 1280 / 720;" muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
+              <source src="./assets/web/robots/sonic_sense.mp4" type="video/mp4" />
             </video>
             <div class="gallery-overlay">
               <div class="overlay-title">SonicSense</div>
@@ -914,8 +910,8 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 9)">
-            <video autoplay muted loop onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
-              <source src="./assets/robots/IMG_5505.mp4" type="video/mp4" />
+            <video preload="none" data-autoplay poster="./assets/web/robots/IMG_5505.poster.jpg" style="aspect-ratio: 1280 / 720;" muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
+              <source src="./assets/web/robots/IMG_5505.mp4" type="video/mp4" />
             </video>
             <div class="gallery-overlay">
               <div class="overlay-title">"Thing" Robot</div>
@@ -923,7 +919,7 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 10)">
-            <img src="./assets/robots/IMG_5493.jpg" alt="Robot Hardware"
+            <img loading="lazy" style="aspect-ratio: 2000 / 1469;" src="./assets/web/robots/IMG_5493.jpg" alt="Robot Hardware"
                  onload="handleImageLoad(this)"
                  onerror="handleImageError(this)"
                  onloadstart="handleImageLoadStart(this)" />
@@ -934,8 +930,8 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 11)">
-            <video autoplay muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
-              <source src="./assets/shadow_dance/shadow_robot_1.mp4" type="video/mp4" />
+            <video preload="none" data-autoplay poster="./assets/web/shadow_dance/shadow_robot_1.poster.jpg" style="aspect-ratio: 1280 / 720;" muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
+              <source src="./assets/web/shadow_dance/shadow_robot_1.mp4" type="video/mp4" />
             </video>
             <div class="gallery-overlay">
               <div class="overlay-title">Shadow Dance</div>
@@ -944,8 +940,8 @@
           </div>
 
           <div class="gallery-item" onclick="openLightbox(this, 12)">
-            <video autoplay muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
-              <source src="./assets/shadow_dance/shadow_robot_2.mp4" type="video/mp4" />
+            <video preload="none" data-autoplay poster="./assets/web/shadow_dance/shadow_robot_2.poster.jpg" style="aspect-ratio: 1280 / 720;" muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
+              <source src="./assets/web/shadow_dance/shadow_robot_2.mp4" type="video/mp4" />
             </video>
             <div class="gallery-overlay">
               <div class="overlay-title">Shadow Dance</div>
@@ -954,8 +950,8 @@
           </div>
 
           <div class="gallery-item wide dark zoom" onclick="openLightbox(this, 13)">
-            <video autoplay muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
-              <source src="./assets/shadow_dance/shadow_robot_3.mp4" type="video/mp4" />
+            <video preload="none" data-autoplay poster="./assets/web/shadow_dance/shadow_robot_3.poster.jpg" style="aspect-ratio: 1280 / 720;" muted loop playsinline onloadstart="handleMediaLoad(this)" onerror="handleMediaError(this)" onloadedmetadata="adjustItemRatio(this)">
+              <source src="./assets/web/shadow_dance/shadow_robot_3.mp4" type="video/mp4" />
             </video>
             <div class="gallery-overlay">
               <div class="overlay-title">Shadow Dance</div>
@@ -1601,6 +1597,29 @@
         withTimes.sort((a, b) => (b.time - a.time) || (a.orig - b.orig));
         withTimes.forEach(({ item }) => gallery.appendChild(item));
       }
+
+
+      // Load and play gallery videos only when they are near the screen; pause them off screen.
+      // Videos start with preload="none" and a poster frame, so the page opens without downloading them.
+      (function () {
+        const videos = document.querySelectorAll('.gallery-item video[data-autoplay]');
+        if (!('IntersectionObserver' in window)) {
+          videos.forEach(v => { v.preload = 'auto'; v.play().catch(() => {}); });
+          return;
+        }
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const v = entry.target;
+            if (entry.isIntersecting) {
+              if (v.preload !== 'auto') v.preload = 'auto';
+              v.play().catch(() => {});
+            } else if (!v.paused) {
+              v.pause();
+            }
+          });
+        }, { rootMargin: '300px 0px' });
+        videos.forEach(v => observer.observe(v));
+      })();
 
       // Initialize and handle window events
       window.addEventListener('load', async () => {
